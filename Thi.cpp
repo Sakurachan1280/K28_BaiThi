@@ -30,6 +30,19 @@ bool readNumber(T& value) {
     return true;
 }
 
+template <typename T>
+bool readRange(const char* prompt, T& value, T minValue, T maxValue,
+    const char* errorMessage = "Gia tri ngoai pham vi.\n") {
+    do {
+        cout << prompt;
+        if (!readNumber(value)) return false;
+        if (isfinite(static_cast<double>(value))
+            && value >= minValue && value <= maxValue)
+            return true;
+        cout << errorMessage;
+    } while (true);
+}
+
 // ==================== Task 1: Phan nguong anh xam ====================
 namespace t1 {
     void applyThreshold(vector<vector<int>>& image, int T) {
@@ -73,11 +86,9 @@ namespace t1 {
 
     int run() {
         int T;
-        cout << "Nhap nguong T (0-255, vi du 128): ";
-        if (!(cin >> T) || T < 0 || T > 255) {
-            cout << "Nguong khong hop le.\n";
+        if (!readRange("Nhap nguong T (0-255, vi du 128): ", T, 0, 255,
+            "Nguong phai trong khoang 0-255.\n"))
             return 1;
-        }
 
         GdiPlusSession session;
         if (!session.started) {
@@ -240,12 +251,10 @@ namespace t3 {
             if (!cin.getline(name, 50)) return false;
             const char* subj[5] = { "Toan", "Ly", "Hoa", "Anh", "Tin" };
             for (int i = 0; i < 5; i++) {
-                do {
-                    cout << "Diem " << subj[i] << " (0-100): ";
-                    if (!readNumber(marks[i])) return false;
-                    if (!isfinite(marks[i]) || marks[i] < 0 || marks[i] > 100)
-                        cout << "Diem phai trong khoang 0-100.\n";
-                } while (!isfinite(marks[i]) || marks[i] < 0 || marks[i] > 100);
+                string prompt = string("Diem ") + subj[i] + " (0-100): ";
+                if (!readRange(prompt.c_str(), marks[i], 0.0f, 100.0f,
+                    "Diem phai trong khoang 0-100.\n"))
+                    return false;
             }
             calculate();
             return true;
@@ -376,34 +385,14 @@ namespace t4 {
             cout << "Ten san pham: ";
             if (!cin.getline(name, 50)) return false;
 
-            cout << "Gia: ";
-            if (!readNumber(price)) return false;
-            while (!isfinite(price) || price < 0) {
-                cout << "Gia phai la so khong am. Nhap lai: ";
-                if (!readNumber(price)) return false;
-            }
-
-            cout << "So luong: ";
-            if (!readNumber(qty)) return false;
-            while (!isfinite(qty) || qty < 0) {
-                cout << "So luong phai la so khong am. Nhap lai: ";
-                if (!readNumber(qty)) return false;
-            }
-
-            cout << "Thue (%): ";
-            if (!readNumber(tax)) return false;
-            while (!isfinite(tax) || tax < 0 || tax > 100) {
-                cout << "Thue phai trong khoang 0-100. Nhap lai: ";
-                if (!readNumber(tax)) return false;
-            }
-
-            cout << "Chiet khau (%): ";
-            if (!readNumber(dis)) return false;
-            while (!isfinite(dis) || dis < 0 || dis > 100) {
-                cout << "Chiet khau phai trong khoang 0-100. Nhap lai: ";
-                if (!readNumber(dis)) return false;
-            }
-            return true;
+            return readRange("Gia: ", price, 0.0f, numeric_limits<float>::max(),
+                       "Gia phai khong am.\n")
+                && readRange("So luong: ", qty, 0.0f, numeric_limits<float>::max(),
+                       "So luong phai khong am.\n")
+                && readRange("Thue (%): ", tax, 0.0f, 100.0f,
+                       "Thue phai trong khoang 0-100.\n")
+                && readRange("Chiet khau (%): ", dis, 0.0f, 100.0f,
+                       "Chiet khau phai trong khoang 0-100.\n");
         }
         void show() const {
             cout << "\nMa SP     : " << pno << "\nTen SP    : " << name
@@ -604,9 +593,9 @@ namespace t5 {
 
     int run() {
         int n;
-        cout << "Nhap so phan tu: ";
-        if (!readNumber(n)) return 1;
-        if (n <= 0) { cout << "So phan tu khong hop le.\n"; return 1; }
+        if (!readRange("Nhap so phan tu: ", n, 1, numeric_limits<int>::max(),
+            "So phan tu phai lon hon 0.\n"))
+            return 1;
 
         int* arr = new (nothrow) int[n];
         if (!arr) { cerr << "Khong du bo nho de tao mang.\n"; return 1; }
