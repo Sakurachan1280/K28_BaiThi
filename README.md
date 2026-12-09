@@ -20,6 +20,7 @@ Mô tả: Dự án C ++ nhỏ này trên THẺ BÁO CÁO SINH VIÊN có lớp h�
 Task 4:
 Dự án thanh toán siêu thị
 Mô tả: Chương trình điều khiển menu C ++ này trên HỆ THỐNG HÓA ĐƠN SIÊU THỊ có lớp sản phẩm với các thành viên dữ liệu như số sản phẩm, tên sản phẩm, giá, số lượng, thuế, chiết khấu. Chi tiết sản phẩm được lưu trữ trong một tệp nhị phân. Một khách hàng có thể mua sản phẩm và hóa đơn của họ được tạo. Quản trị viên có thể tạo, sửa đổi, xem và xóa bản ghi sản phẩm.
+
 Task 5:
 Sử dụng con trỏ trong C++, bạn hãy viết một chương trình C++ để nhận dữ liệu từ người dùng và tìm giá trị lớn nhất của một tập dữ liệu nội bộ.
 
